@@ -4,8 +4,13 @@ import { Link } from "next-view-transitions";
 import ExperienceAccordion from "./ExperienceAccordion";
 
 const page = () => {
+  // w-full on the container is load-bearing, not decoration. layout.tsx centres
+  // pages in a column flex container, so without a definite width this box is
+  // sized fit-content: the contribution graph's max-content width then wins and
+  // pushes it to its 672px cap inside a 360px phone, where the frame's
+  // overflow-x-clip cuts ~156px off BOTH sides with no way to scroll to it.
   return (
-    <div className="max-w-2xl">
+    <div className="w-full max-w-2xl px-4 md:px-0">
       <div className="flex flex-col gap-4">
         <span>Love building things on the internet.</span>
         <span>
