@@ -99,7 +99,16 @@ export default function Hero() {
   return (
     <main className="flex flex-1 max-w-xl pt-[140px] md:pt-[200px] w-full px-4 md:px-0 flex-col items-center sm:items-start">
       <div className="flex flex-col gap-3 text-[var(--foreground)]/70 leading-relaxed text-[15px] sm:text-base">
-        <div className="flex w-full  justify-between items-end  gap-3 sm:gap-0" {...intro(0)}>
+        {/* Name and badges share one line only when there is room for both.
+            At 375px the row is 343px wide and the badges want 180px of it,
+            which starves the name column to 151px: "Fahad Khan" wraps to two
+            lines and the date breaks after "Nov 22,". So below sm the header
+            becomes a column, giving the name the full width and the badges
+            their own row. From sm up this is the original single row. */}
+        <div
+          className="flex w-full flex-col items-start gap-3 sm:flex-row sm:items-end sm:justify-between sm:gap-0"
+          {...intro(0)}
+        >
           <div className="flex flex-col">
             <div className="flex items-center">
               <Link
