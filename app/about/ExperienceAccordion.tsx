@@ -25,7 +25,7 @@ export default function ExperienceAccordion({ items }: { items: ExperienceItem[]
         return (
           <div
             key={item.id}
-            className="rounded-xl border border-neutral-200 bg-white/60 p-3 dark:border-neutral-800 dark:bg-white/5"
+            className="rounded-xl border border-neutral-200 bg-white/60 p-3"
           >
             <button
               type="button"
@@ -41,13 +41,13 @@ export default function ExperienceAccordion({ items }: { items: ExperienceItem[]
                 hasDetails ? "cursor-pointer" : "cursor-default",
               ].join(" ")}
             >
-              <div className="text-base font-semibold text-neutral-900 dark:text-white">
+              <div className="text-base font-semibold text-neutral-900">
                 {item.title}
               </div>
 
               <div className="flex items-center gap-2">
                 {item.dates ? (
-                  <div className="text-sm text-neutral-600 dark:text-neutral-300">
+                  <div className="text-sm text-neutral-600">
                     {item.dates}
                   </div>
                 ) : null}
@@ -55,7 +55,7 @@ export default function ExperienceAccordion({ items }: { items: ExperienceItem[]
                 {hasDetails ? (
                   <span
                     className={[
-                      "text-sm text-neutral-500 dark:text-neutral-400",
+                      "text-sm text-neutral-500",
                       "transition-transform duration-200",
                       isOpen ? "rotate-180" : "rotate-0",
                     ].join(" ")}
@@ -70,13 +70,13 @@ export default function ExperienceAccordion({ items }: { items: ExperienceItem[]
             {hasDetails ? (
               <div id={contentId} className={isOpen ? "mt-3" : "hidden"}>
                 {item.description ? (
-                  <div className="text-sm text-neutral-700 dark:text-neutral-200">
+                  <div className="text-sm text-neutral-700">
                     {item.description}
                   </div>
                 ) : null}
 
                 {item.bullets && item.bullets.length > 0 ? (
-                  <ul className="list-disc space-y-1 pl-5 text-sm text-neutral-700 dark:text-neutral-200">
+                  <ul className="list-disc space-y-1 pl-5 text-sm text-neutral-700">
                     {item.bullets.map((bullet, idx) => (
                       <li key={idx}>{bullet}</li>
                     ))}
