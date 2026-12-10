@@ -239,7 +239,7 @@ export default function SelectedWork() {
   return (
     <section className="w-full pt-[56px] md:pt-[80px] max-w-none self-stretch">
       <div className="mx-auto max-w-xl px-4 md:px-0">
-        <h2 className="mb-10" {...intro(3)}>
+        <h2 className="mb-10" {...intro(4)}>
           Selected Work
         </h2>
 

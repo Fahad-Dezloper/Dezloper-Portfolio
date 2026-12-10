@@ -85,6 +85,40 @@ const socials = [
   },
 ];
 
+/**
+ * The organisations whose repositories currently carry merged work of his.
+ * Same badge behaviour as the contact row above: the mark is always there, the
+ * name is what opens on hover. Small enough to sit on the text's own line
+ * rather than becoming a row of its own underneath it.
+ */
+const contributingAt = [
+  {
+    name: "Anza",
+    href: "https://github.com/search?q=org%3Aanza-xyz+author%3AFahad-Dezloper+is%3Apr&type=pullrequests",
+    img: "/OSC/anza.webp",
+  },
+  {
+    name: "Solana Foundation",
+    href: "https://github.com/search?q=org%3Asolana-foundation+author%3AFahad-Dezloper+is%3Apr&type=pullrequests",
+    img: "/OSC/solana-foundation.webp",
+  },
+  {
+    name: "MagicBlock",
+    href: "https://github.com/magicblock-labs/magicblock-validator/pulls?q=is%3Apr+author%3AFahad-Dezloper",
+    img: "/OSC/magicblock.webp",
+  },
+  {
+    name: "LiteSVM",
+    href: "https://github.com/LiteSVM/litesvm/pulls?q=is%3Apr+author%3AFahad-Dezloper",
+    img: "/OSC/litesvm.webp",
+  },
+  {
+    name: "Antiwork",
+    href: "https://github.com/antiwork/gumboard/pulls?q=is%3Apr+author%3AFahad-Dezloper",
+    img: "/OSC/antiwork.webp",
+  },
+];
+
 export default function Hero() {
   const [copied, setCopied] = useState(false);
 
@@ -188,6 +222,52 @@ export default function Hero() {
           Building things that will have a greater impact on the world, that is
           all.
         </p>
+
+        {/* The marks finish the sentence, so they sit directly under it with
+            only a hair of space, aligned to the same left edge as the text.
+            They get their own line rather than running on after
+            "contributing" because the sentence leaves about 17px spare there,
+            and a hovered badge opens its name into roughly 105px: inline, the
+            first hover would wrap the row and shift the whole thing under the
+            cursor. On its own line it has the full column to open into, so
+            nothing moves. It wraps for free on a narrow phone too. */}
+        <div className="flex flex-col gap-1.5" {...intro(3)}>
+          <p className="leading-relaxed">
+            Currently learning Mathematics, Cosmology, and contributing
+          </p>
+          <div
+            className="-ml-[3px] flex flex-wrap items-center gap-0.5"
+            data-contributing-row
+          >
+            {contributingAt.map(({ name, href, img }) => (
+              <a
+                key={name}
+                href={href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`Contributing at ${name}`}
+                className="group flex items-center rounded-lg p-[3px] text-xs font-medium text-[var(--foreground)]/70 transition-colors hover:bg-[var(--foreground)]/5 hover:text-[var(--foreground)]"
+              >
+                <img
+                  src={img}
+                  alt=""
+                  width={16}
+                  height={16}
+                  loading="lazy"
+                  decoding="async"
+                  className="size-4 shrink-0 rounded-[5px] object-cover"
+                />
+                {/* 0fr → 1fr animates the name open without a fixed size,
+                    exactly as the contact badges do. */}
+                <span className="grid grid-cols-[0fr] transition-[grid-template-columns] duration-300 ease-out group-hover:grid-cols-[1fr]">
+                  <span className="overflow-hidden whitespace-nowrap opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+                    <span className="pl-1.5 pr-0.5">{name}</span>
+                  </span>
+                </span>
+              </a>
+            ))}
+          </div>
+        </div>
 
         {/* <div className="mt-2 flex items-center">
           <button

@@ -6,16 +6,17 @@ import {
   useLayoutEffect,
   useRef,
   useState,
+  type CSSProperties,
   type MouseEvent,
 } from "react";
 import { createPortal } from "react-dom";
 
 /**
- * Two stacked notification cards pinned to the top of the home page, after the
- * one on marvinschwaibold.com.
+ * Stacked notification cards pinned to the top of the home page, after the one
+ * on marvinschwaibold.com.
  *
- * - The second card peeks out beneath the first. Hovering (or, on touch, a
- *   first tap) slides it fully into view below.
+ * - The cards behind peek out beneath the first. Hovering (or, on touch, a
+ *   first tap) slides them fully into view below.
  * - The stack only shows while the page is scrolled to the very top. Any scroll
  *   lifts it out of view, and scrolling back to the top brings it back.
  * - It hides while a writing sheet is open, so it never sits over an article.
@@ -26,8 +27,15 @@ import { createPortal } from "react-dom";
 
 type Toast = { href: string; title: string; subtitle: string; image: string };
 
-// Front card first. Edit freely: any two links work, internal or external.
-const TOASTS: [Toast, Toast] = [
+// Front card first, then each one further back. Edit freely: any number of
+// links work, internal or external, and the stack sizes itself to the list.
+const TOASTS: Toast[] = [
+  {
+    href: "https://www.wemakedevs.org/hackathons/flagsmith",
+    title: "Toggle Wars, the Flagsmith Hackathon",
+    subtitle: "Won first place, $2,000",
+    image: "/notificationbar/flagsmith.webp",
+  },
   {
     href: "https://x.com/SuperteamIN/status/2115769095971049927",
     title: "Redesign Your Favourite App on Solana",
@@ -48,6 +56,10 @@ const CSS = `
   --toast-peek: 12px;
   --toast-expanded: 88px;
   --toast-hidden: 104px;
+  /* How far the last card has to travel, so the hover bridge underneath the
+     stack covers every card rather than only the second. --toast-count comes
+     in inline from the list's length. */
+  --toast-drop: calc(var(--toast-expanded) * (var(--toast-count) - 1));
   position: fixed;
   z-index: 120;
   top: max(20px, calc(env(safe-area-inset-top) + 18px));
@@ -113,13 +125,18 @@ body.sheet-open .toast-stack {
 .toast:focus-visible {
   box-shadow: 0 26px 64px rgba(35,61,56,.18), 0 10px 26px rgba(35,61,56,.14), inset 0 1px rgba(255,255,255,.9);
 }
-.toast-front { z-index: 2; }
+/* Every card's resting place is a function of how far back it sits, so the
+   stack takes any number of cards without another rule per card. --i is the
+   index, set inline; the front card is 0, which makes both formulas the
+   identity for it and leaves it exactly where it was. */
+.toast-front { z-index: 20; }
 .toast-back {
-  z-index: 1;
-  transform: translateY(var(--toast-peek)) scale(.965);
+  z-index: calc(20 - var(--i));
+  transform: translateY(calc(var(--toast-peek) * var(--i)))
+             scale(calc(1 - .035 * var(--i)));
 }
 .toast-stack[data-expanded="true"] .toast-back {
-  transform: translateY(var(--toast-expanded)) scale(1);
+  transform: translateY(calc(var(--toast-expanded) * var(--i))) scale(1);
 }
 /* Stacked, the front card's deep shadow falls on empty page. Once the second
    card slides out from under it, that same shadow lands squarely on it, so
@@ -137,10 +154,10 @@ body.sheet-open .toast-stack {
    The padding is hover's too: it is the bridge the cursor crosses to reach
    the card below, and on touch it is an invisible 88px band over the page. */
 @media (hover: hover) and (pointer: fine) {
-  .toast-stack { padding-bottom: var(--toast-expanded); }
+  .toast-stack { padding-bottom: var(--toast-drop); }
   .toast-stack:hover .toast-back,
   .toast-stack:focus-within .toast-back {
-    transform: translateY(var(--toast-expanded)) scale(1);
+    transform: translateY(calc(var(--toast-expanded) * var(--i))) scale(1);
   }
   .toast-stack:hover .toast-front,
   .toast-stack:focus-within .toast-front {
@@ -148,7 +165,7 @@ body.sheet-open .toast-stack {
   }
 }
 @media not all and (hover: hover) {
-  .toast-stack[data-expanded="true"] { padding-bottom: var(--toast-expanded); }
+  .toast-stack[data-expanded="true"] { padding-bottom: var(--toast-drop); }
 }
 
 .toast-thumb {
@@ -391,6 +408,7 @@ export default function ToastStack() {
       <div
         ref={stackRef}
         className="toast-stack"
+        style={{ "--toast-count": TOASTS.length } as CSSProperties}
         data-visible={visible ? "true" : "false"}
         data-expanded={expanded ? "true" : "false"}
         onClickCapture={onClickCapture}
@@ -398,6 +416,7 @@ export default function ToastStack() {
         <div ref={entranceRef} className="toast-entrance">
           {TOASTS.map((toast, i) => {
             const className = `toast ${i === 0 ? "toast-front" : "toast-back"}`;
+            const style = { "--i": i } as CSSProperties;
             const label = `${toast.title}: ${toast.subtitle}`;
             const body = (
               <>
@@ -423,6 +442,7 @@ export default function ToastStack() {
                 target="_blank"
                 rel="noopener noreferrer"
                 className={className}
+                style={style}
                 aria-label={label}
               >
                 {body}
@@ -432,6 +452,7 @@ export default function ToastStack() {
                 key={toast.href}
                 href={toast.href}
                 className={className}
+                style={style}
                 aria-label={label}
               >
                 {body}
