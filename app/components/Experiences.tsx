@@ -156,18 +156,6 @@ export default function Experiences() {
       link: "https://github.com/calcom/cal.diy/pulls?q=is%3Apr+author%3AFahad-Dezloper",
       img: "/OSC/cal.webp",
     },
-    {
-      title: "Solix",
-      desc: "The universal data bridge for Solana",
-      link: "https://github.com/SolixDB/app/pulls?q=is%3Apr+author%3AFahad-Dezloper+is%3Aclosed",
-      img: "/OSC/solix.webp",
-    },
-    {
-      title: "Pillar",
-      desc: "Operations platform for running Solana validators",
-      link: "https://github.com/niks3089/pillar/pulls?q=is%3Apr+is%3Aclosed+author%3AFahad-Dezloper",
-      img: "/OSC/pillar.webp",
-    },
   ];
 
   const allExperiences = [...professionalExperince];
