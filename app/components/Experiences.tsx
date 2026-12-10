@@ -109,6 +109,36 @@ export default function Experiences() {
   // reads as a continuation of the record above it rather than a new topic.
   const contributions = [
     {
+      title: "Anza",
+      desc: "Core Solana engineering: the Kit SDK and the Mollusk test harness",
+      link: "https://github.com/search?q=org%3Aanza-xyz+author%3AFahad-Dezloper+is%3Apr&type=pullrequests",
+      img: "/OSC/anza.webp",
+    },
+    {
+      title: "Solana Program",
+      desc: "The canonical on-chain programs maintained for the Solana runtime",
+      link: "https://github.com/solana-program/record/pulls?q=is%3Apr+author%3AFahad-Dezloper",
+      img: "/OSC/solana-program.webp",
+    },
+    {
+      title: "Solana Foundation",
+      desc: "Kora, the fee-paying relayer, and the Surfpool local validator",
+      link: "https://github.com/search?q=org%3Asolana-foundation+author%3AFahad-Dezloper+is%3Apr&type=pullrequests",
+      img: "/OSC/solana-foundation.webp",
+    },
+    {
+      title: "MagicBlock",
+      desc: "Ephemeral rollups and the real-time validator behind them",
+      link: "https://github.com/magicblock-labs/magicblock-validator/pulls?q=is%3Apr+author%3AFahad-Dezloper",
+      img: "/OSC/magicblock.webp",
+    },
+    {
+      title: "LiteSVM",
+      desc: "A fast, lightweight library for testing Solana programs",
+      link: "https://github.com/LiteSVM/litesvm/pulls?q=is%3Apr+author%3AFahad-Dezloper",
+      img: "/OSC/litesvm.webp",
+    },
+    {
       title: "Antiwork",
       desc: "Sell your stuff. See what sticks.",
       link: "https://github.com/antiwork/gumboard/pulls?q=is%3Apr+author%3AFahad-Dezloper+is%3Aclosed",
@@ -123,7 +153,7 @@ export default function Experiences() {
     {
       title: "Cal",
       desc: "Scheduling infrastructure for absolutely everyone",
-      link: "https://github.com/calcom/cal.diy/pulls/Fahad-Dezloper",
+      link: "https://github.com/calcom/cal.diy/pulls?q=is%3Apr+author%3AFahad-Dezloper",
       img: "/OSC/cal.webp",
     },
     {
