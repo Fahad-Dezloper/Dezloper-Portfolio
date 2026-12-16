@@ -113,6 +113,16 @@ const contributingAt = [
     img: "/OSC/litesvm.webp",
   },
   {
+    name: "Apache",
+    href: "https://github.com/apache/arrow-rs/pulls?q=is%3Apr+author%3AFahad-Dezloper",
+    img: "/OSC/apache.webp",
+  },
+  {
+    name: "hifitime",
+    href: "https://github.com/nyx-space/hifitime/pulls?q=is%3Apr+author%3AFahad-Dezloper",
+    img: "/OSC/nyx-space.webp",
+  },
+  {
     name: "Antiwork",
     href: "https://github.com/antiwork/gumboard/pulls?q=is%3Apr+author%3AFahad-Dezloper",
     img: "/OSC/antiwork.webp",

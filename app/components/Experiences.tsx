@@ -109,6 +109,18 @@ export default function Experiences() {
   // reads as a continuation of the record above it rather than a new topic.
   const contributions = [
     {
+      title: "Apache arrow-rs",
+      desc: "The official Rust implementation of Apache Arrow, and its Parquet reader",
+      link: "https://github.com/apache/arrow-rs/pulls?q=is%3Apr+author%3AFahad-Dezloper",
+      img: "/OSC/apache.webp",
+    },
+    {
+      title: "hifitime",
+      desc: "Leap-second-correct nanosecond time, flight-proven in deep space missions",
+      link: "https://github.com/nyx-space/hifitime/pulls?q=is%3Apr+author%3AFahad-Dezloper",
+      img: "/OSC/nyx-space.webp",
+    },
+    {
       title: "Anza",
       desc: "Core Solana engineering: the Kit SDK and the Mollusk test harness",
       link: "https://github.com/search?q=org%3Aanza-xyz+author%3AFahad-Dezloper+is%3Apr&type=pullrequests",
