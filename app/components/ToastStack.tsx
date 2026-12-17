@@ -152,9 +152,19 @@ body.sheet-open .toast-stack {
    until something else was tapped, which is exactly what it looked like.
    Touch opens it through data-expanded alone, which a scroll can clear.
    The padding is hover's too: it is the bridge the cursor crosses to reach
-   the card below, and on touch it is an invisible 88px band over the page. */
+   the card below.
+
+   It grows on hover rather than sitting there all the time. The drop scales
+   with the number of cards, so at rest a permanent bridge would be an
+   invisible band the height of the whole open stack lying across the top of
+   the page, swallowing hovers meant for the links underneath. Growing it is
+   not circular: the cursor can only reach the gaps between cards by first
+   crossing a card, which is a child of the stack and so makes :hover true
+   before the padding is needed, and once the padding is there it keeps
+   :hover true all the way down. */
 @media (hover: hover) and (pointer: fine) {
-  .toast-stack { padding-bottom: var(--toast-drop); }
+  .toast-stack:hover,
+  .toast-stack:focus-within { padding-bottom: var(--toast-drop); }
   .toast-stack:hover .toast-back,
   .toast-stack:focus-within .toast-back {
     transform: translateY(calc(var(--toast-expanded) * var(--i))) scale(1);
