@@ -31,6 +31,13 @@ type Toast = { href: string; title: string; subtitle: string; image: string };
 // links work, internal or external, and the stack sizes itself to the list.
 const TOASTS: Toast[] = [
   {
+    href: "https://github.com/nyx-space/hifitime/pulls?q=is%3Apr+author%3AFahad-Dezloper",
+    title: "3 PRs merged into hifitime",
+    subtitle:
+      "Time for Moon landings and deep space. In Blue Ghost 1's ground tools.",
+    image: "/notificationbar/nyx-space.webp",
+  },
+  {
     href: "https://www.wemakedevs.org/hackathons/flagsmith",
     title: "Toggle Wars, the Flagsmith Hackathon",
     subtitle: "Won first place, $2,000",

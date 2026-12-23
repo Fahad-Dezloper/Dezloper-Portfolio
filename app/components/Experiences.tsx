@@ -116,7 +116,7 @@ export default function Experiences() {
     },
     {
       title: "hifitime",
-      desc: "Leap-second-correct nanosecond time, flight-proven in deep space missions",
+      desc: "Nanosecond-precision time library, used in the ground tools for the Blue Ghost 1 Moon landing",
       link: "https://github.com/nyx-space/hifitime/pulls?q=is%3Apr+author%3AFahad-Dezloper",
       img: "/OSC/nyx-space.webp",
     },
